@@ -1,0 +1,5 @@
+# Simpan seluruh berkas teks dengan akhir baris LF di repositori dan di salinan kerja.
+* text=auto eol=lf
+
+*.png binary
+*.wasm binary

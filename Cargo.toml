@@ -1,0 +1,37 @@
+[workspace]
+resolver = "3"
+members = ["crates/triage-core", "crates/triage-wasm", "crates/triage-cli"]
+
+[workspace.package]
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.88"
+license = "Apache-2.0"
+authors = ["M. Badaruddin"]
+repository = "https://github.com/badaruddin-arete/triage-air-offline"
+keywords = ["crdt", "offline-first", "triase", "bencana", "delay-tolerant"]
+categories = ["data-structures", "wasm"]
+
+[workspace.dependencies]
+triage-core = { path = "crates/triage-core", version = "1.0.0" }
+serde = { version = "1.0.228", features = ["derive"] }
+ciborium = "0.2.2"
+blake3 = { version = "1.8.2", default-features = false, features = ["std"] }
+serde_json = "1.0.145"
+proptest = "1.9.0"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+unused_must_use = "deny"
+
+[workspace.lints.clippy]
+all = { level = "deny", priority = -1 }
+dbg_macro = "deny"
+todo = "deny"
+unwrap_used = "deny"
+expect_used = "warn"
+panic = "warn"
+
+[profile.release]
+lto = true
+opt-level = "s"

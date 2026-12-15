@@ -1,0 +1,99 @@
+cff-version: 1.2.0
+message: "Jika Anda memakai perangkat lunak ini, mohon sitasi dengan metadata berikut."
+title: "triage-air-offline: Sinkronisasi Triase Korban dan Logistik Bencana Berbasis CRDT"
+abstract: >-
+  Mesin sinkronisasi luring untuk pencatatan triase korban (START, empat kelas)
+  dan logistik posko pada fase tanggap darurat bencana. Data dicatat sebagai
+  delta-state CRDT, dikemas sebagai bundle berprioritas, dan dipertukarkan
+  melalui kanal store-carry-forward tanpa koordinator pusat.
+type: software
+authors:
+  - family-names: Badaruddin
+    given-names: M.
+    alias: badaruddin-arete
+repository-code: "https://github.com/badaruddin-arete/triage-air-offline"
+license: Apache-2.0
+version: 1.0.0
+keywords:
+  - CRDT
+  - offline-first
+  - triase
+  - START
+  - penanggulangan bencana
+  - delay-tolerant networking
+  - Rust
+  - WebAssembly
+references:
+  - type: article
+    authors:
+      - family-names: Almeida
+        given-names: P. S.
+    title: "Approaches to Conflict-free Replicated Data Types"
+    journal: "ACM Computing Surveys"
+    volume: 57
+    issue: 2
+    year: 2024
+    doi: 10.1145/3695249
+  - type: article
+    authors:
+      - family-names: Kleppmann
+        given-names: M.
+      - family-names: Beresford
+        given-names: A. R.
+    title: "A Conflict-Free Replicated JSON Datatype"
+    journal: "IEEE Transactions on Parallel and Distributed Systems"
+    volume: 28
+    issue: 10
+    start: 2733
+    end: 2746
+    year: 2017
+    doi: 10.1109/TPDS.2017.2697382
+  - type: conference-paper
+    authors:
+      - family-names: Lieser
+        given-names: Patrick
+      - family-names: Alvarez
+        given-names: Flor
+      - family-names: Gardner-Stephen
+        given-names: Paul
+      - family-names: Hollick
+        given-names: Matthias
+      - family-names: Boehnstedt
+        given-names: Doreen
+    title: "Architecture for responsive emergency communications networks"
+    collection-title: "2017 IEEE Global Humanitarian Technology Conference (GHTC)"
+    start: 1
+    end: 9
+    year: 2017
+    doi: 10.1109/GHTC.2017.8239239
+  - type: article
+    authors:
+      - family-names: Rosas
+        given-names: E.
+      - family-names: Andrade
+        given-names: O.
+      - family-names: Hidalgo
+        given-names: N.
+    title: "Effective communication for message prioritization in DTN for disaster scenarios"
+    journal: "Peer-to-Peer Networking and Applications"
+    volume: 16
+    issue: 1
+    start: 368
+    end: 382
+    year: 2023
+    doi: 10.1007/s12083-022-01416-2
+  - type: article
+    authors:
+      - family-names: Matracia
+        given-names: M.
+      - family-names: Saeed
+        given-names: N.
+      - family-names: Kishk
+        given-names: M. A.
+      - family-names: Alouini
+        given-names: M.-S.
+    title: "Post-Disaster Communications: Enabling Technologies, Architectures, and Open Challenges"
+    journal: "IEEE Open Journal of the Communications Society"
+    volume: 3
+    year: 2022
+    doi: 10.1109/OJCOMS.2022.3192040

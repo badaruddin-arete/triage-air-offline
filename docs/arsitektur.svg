@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="600" viewBox="0 0 1280 600" role="img" aria-labelledby="judul deskripsi">
+<title id="judul">Arsitektur triage-air-offline</title>
+<desc id="deskripsi">Tiga blok: Core triage-core tanpa I/O, Jembatan berupa modul WASM dan CLI, Adapter berupa antarmuka web, penyimpanan, dan transport paket. Adapter memanggil Jembatan, Jembatan memanggil Core. Di bawahnya alur sinkron lima langkah dari ringkasan peer hingga impor idempoten.</desc>
+<defs>
+  <linearGradient id="latar" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#081322"/><stop offset="1" stop-color="#0F2A44"/>
+  </linearGradient>
+  <radialGradient id="cahaya" cx="0.82" cy="0.18" r="0.6">
+    <stop offset="0" stop-color="#4DABF7" stop-opacity="0.22"/>
+    <stop offset="1" stop-color="#4DABF7" stop-opacity="0"/>
+  </radialGradient>
+  <pattern id="kisi" width="32" height="32" patternUnits="userSpaceOnUse">
+    <path d="M32 0H0V32" fill="none" stroke="#FFFFFF" stroke-opacity="0.045" stroke-width="1"/>
+  </pattern>
+  <marker id="panah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+    <path d="M0,1 L9,5 L0,9 z" fill="#8299B2"/>
+  </marker>
+</defs>
+<rect width="1280" height="600" rx="24" fill="url(#latar)"/>
+<rect width="1280" height="600" rx="24" fill="url(#kisi)"/>
+<rect width="1280" height="600" rx="24" fill="url(#cahaya)"/>
+<text x="64" y="76" font-family="'DejaVu Sans Mono', monospace" font-size="14" font-weight="600" fill="#3BC9DB" text-anchor="start" letter-spacing="2.5">ARSITEKTUR</text>
+<text x="64" y="112" font-family="'Inter Display', Inter, 'DejaVu Sans', sans-serif" font-size="30" font-weight="700" fill="#F1F5F9" text-anchor="start">Tiga blok: logika murni di tengah, I/O di tepi</text>
+<clipPath id="kartu64150"><rect x="64" y="150" width="340" height="286" rx="14"/></clipPath>
+<rect x="64" y="150" width="340" height="286" rx="14" fill="#FFFFFF" fill-opacity="0.055" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1.2"/>
+<rect x="64" y="150" width="340" height="5" fill="#4DABF7" clip-path="url(#kartu64150)"/>
+<text x="88" y="194" font-family="'Inter Display', Inter, 'DejaVu Sans', sans-serif" font-size="25" font-weight="700" fill="#F1F5F9" text-anchor="start">Core</text>
+<text x="88" y="220" font-family="'DejaVu Sans Mono', monospace" font-size="15" font-weight="500" fill="#4DABF7" text-anchor="start">crates/triage-core</text>
+<circle cx="92" cy="250.5" r="3" fill="#4DABF7"/>
+<text x="106" y="256" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="17" font-weight="400" fill="#B4C4D6" text-anchor="start">Domain korban dan START</text>
+<circle cx="92" cy="278.5" r="3" fill="#4DABF7"/>
+<text x="106" y="284" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="17" font-weight="400" fill="#B4C4D6" text-anchor="start">CRDT: MV, LWW, OR-Set, PN, Max</text>
+<circle cx="92" cy="306.5" r="3" fill="#4DABF7"/>
+<text x="106" y="312" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="17" font-weight="400" fill="#B4C4D6" text-anchor="start">Jam logika hibrida (HLC)</text>
+<circle cx="92" cy="334.5" r="3" fill="#4DABF7"/>
+<text x="106" y="340" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="17" font-weight="400" fill="#B4C4D6" text-anchor="start">Bundle P0–P2 dan evict</text>
+<circle cx="92" cy="362.5" r="3" fill="#4DABF7"/>
+<text x="106" y="368" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="17" font-weight="400" fill="#B4C4D6" text-anchor="start">TAO1 ‖ BLAKE3 ‖ CBOR</text>
+<circle cx="92" cy="390.5" r="3" fill="#4DABF7"/>
+<text x="106" y="396" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="17" font-weight="400" fill="#B4C4D6" text-anchor="start">Tanpa I/O, jam, atau acak</text>
+<clipPath id="kartu470150"><rect x="470" y="150" width="340" height="286" rx="14"/></clipPath>
+<rect x="470" y="150" width="340" height="286" rx="14" fill="#FFFFFF" fill-opacity="0.055" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1.2"/>
+<rect x="470" y="150" width="340" height="5" fill="#3BC9DB" clip-path="url(#kartu470150)"/>
+<text x="494" y="194" font-family="'Inter Display', Inter, 'DejaVu Sans', sans-serif" font-size="25" font-weight="700" fill="#F1F5F9" text-anchor="start">Jembatan</text>
+<text x="494" y="220" font-family="'DejaVu Sans Mono', monospace" font-size="15" font-weight="500" fill="#3BC9DB" text-anchor="start">triage-wasm · triage-cli</text>
+<circle cx="498" cy="250.5" r="3" fill="#3BC9DB"/>
+<text x="512" y="256" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="17" font-weight="400" fill="#B4C4D6" text-anchor="start">wasm-bindgen ke peramban</text>
+<circle cx="498" cy="278.5" r="3" fill="#3BC9DB"/>
+<text x="512" y="284" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="17" font-weight="400" fill="#B4C4D6" text-anchor="start">CLI triage untuk posko</text>
+<circle cx="498" cy="306.5" r="3" fill="#3BC9DB"/>
+<text x="512" y="312" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="17" font-weight="400" fill="#B4C4D6" text-anchor="start">Batas ukuran masukan</text>
+<circle cx="498" cy="334.5" r="3" fill="#3BC9DB"/>
+<text x="512" y="340" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="17" font-weight="400" fill="#B4C4D6" text-anchor="start">Penulisan berkas atomik</text>
+<circle cx="498" cy="362.5" r="3" fill="#3BC9DB"/>
+<text x="512" y="368" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="17" font-weight="400" fill="#B4C4D6" text-anchor="start">Galat dalam bahasa Indonesia</text>
+<clipPath id="kartu876150"><rect x="876" y="150" width="340" height="286" rx="14"/></clipPath>
+<rect x="876" y="150" width="340" height="286" rx="14" fill="#FFFFFF" fill-opacity="0.055" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1.2"/>
+<rect x="876" y="150" width="340" height="5" fill="#B197FC" clip-path="url(#kartu876150)"/>
+<text x="900" y="194" font-family="'Inter Display', Inter, 'DejaVu Sans', sans-serif" font-size="25" font-weight="700" fill="#F1F5F9" text-anchor="start">Adapter</text>
+<text x="900" y="220" font-family="'DejaVu Sans Mono', monospace" font-size="15" font-weight="500" fill="#B197FC" text-anchor="start">web/ · berkas · transport</text>
+<circle cx="904" cy="250.5" r="3" fill="#B197FC"/>
+<text x="918" y="256" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="17" font-weight="400" fill="#B4C4D6" text-anchor="start">UI TypeScript (tsc --strict)</text>
+<circle cx="904" cy="278.5" r="3" fill="#B197FC"/>
+<text x="918" y="284" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="17" font-weight="400" fill="#B4C4D6" text-anchor="start">IndexedDB dan berkas .tao</text>
+<circle cx="904" cy="306.5" r="3" fill="#B197FC"/>
+<text x="918" y="312" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="17" font-weight="400" fill="#B4C4D6" text-anchor="start">Paket via USB, LAN, kurir</text>
+<circle cx="904" cy="334.5" r="3" fill="#B197FC"/>
+<text x="918" y="340" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="17" font-weight="400" fill="#B4C4D6" text-anchor="start">Ekspor CSV pengkajian cepat</text>
+<circle cx="904" cy="362.5" r="3" fill="#B197FC"/>
+<text x="918" y="368" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="17" font-weight="400" fill="#B4C4D6" text-anchor="start">Waktu fisik dari perangkat</text>
+<line x1="462" y1="293.0" x2="412" y2="293.0" stroke="#8299B2" stroke-width="2" marker-end="url(#panah)"/>
+<line x1="868" y1="293.0" x2="818" y2="293.0" stroke="#8299B2" stroke-width="2" marker-end="url(#panah)"/>
+<text x="1216" y="112" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="15" font-weight="500" fill="#8299B2" text-anchor="end">Panah: arah pemanggilan</text>
+<text x="64" y="486" font-family="'DejaVu Sans Mono', monospace" font-size="13" font-weight="600" fill="#8299B2" text-anchor="start" letter-spacing="2">ALUR SINKRON</text>
+<rect x="64" y="504" width="211" height="48" rx="24" fill="#FFFFFF" fill-opacity="0.06" stroke="#3BC9DB" stroke-opacity="0.45"/>
+<circle cx="88" cy="528" r="12" fill="#3BC9DB"/>
+<text x="88" y="533" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13" font-weight="700" fill="#081322" text-anchor="middle">1</text>
+<text x="108" y="533" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="14.5" font-weight="500" fill="#F1F5F9" text-anchor="start">Ringkasan peer</text>
+<line x1="279" y1="528" x2="295" y2="528" stroke="#8299B2" stroke-width="2" marker-end="url(#panah)"/>
+<rect x="299" y="504" width="211" height="48" rx="24" fill="#FFFFFF" fill-opacity="0.06" stroke="#3BC9DB" stroke-opacity="0.45"/>
+<circle cx="323" cy="528" r="12" fill="#3BC9DB"/>
+<text x="323" y="533" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13" font-weight="700" fill="#081322" text-anchor="middle">2</text>
+<text x="343" y="533" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="14.5" font-weight="500" fill="#F1F5F9" text-anchor="start">Delta belum dimiliki</text>
+<line x1="514" y1="528" x2="530" y2="528" stroke="#8299B2" stroke-width="2" marker-end="url(#panah)"/>
+<rect x="534" y="504" width="211" height="48" rx="24" fill="#FFFFFF" fill-opacity="0.06" stroke="#3BC9DB" stroke-opacity="0.45"/>
+<circle cx="558" cy="528" r="12" fill="#3BC9DB"/>
+<text x="558" y="533" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13" font-weight="700" fill="#081322" text-anchor="middle">3</text>
+<text x="578" y="533" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="14.5" font-weight="500" fill="#F1F5F9" text-anchor="start">Paket berprioritas</text>
+<line x1="749" y1="528" x2="765" y2="528" stroke="#8299B2" stroke-width="2" marker-end="url(#panah)"/>
+<rect x="769" y="504" width="211" height="48" rx="24" fill="#FFFFFF" fill-opacity="0.06" stroke="#3BC9DB" stroke-opacity="0.45"/>
+<circle cx="793" cy="528" r="12" fill="#3BC9DB"/>
+<text x="793" y="533" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13" font-weight="700" fill="#081322" text-anchor="middle">4</text>
+<text x="813" y="533" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="14.5" font-weight="500" fill="#F1F5F9" text-anchor="start">Kurir atau jaringan</text>
+<line x1="984" y1="528" x2="1000" y2="528" stroke="#8299B2" stroke-width="2" marker-end="url(#panah)"/>
+<rect x="1004" y="504" width="211" height="48" rx="24" fill="#FFFFFF" fill-opacity="0.06" stroke="#3BC9DB" stroke-opacity="0.45"/>
+<circle cx="1028" cy="528" r="12" fill="#3BC9DB"/>
+<text x="1028" y="533" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13" font-weight="700" fill="#081322" text-anchor="middle">5</text>
+<text x="1048" y="533" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="14.5" font-weight="500" fill="#F1F5F9" text-anchor="start">Impor idempoten</text>
+</svg>

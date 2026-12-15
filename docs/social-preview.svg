@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-labelledby="judul deskripsi">
+<title id="judul">triage-air-offline</title>
+<desc id="deskripsi">Judul triage-air-offline, subjudul tentang sinkronisasi triase dan logistik bencana berbasis CRDT tanpa jaringan, empat kotak kategori START, dan diagram tiga blok Core, Jembatan, Adapter.</desc>
+<defs>
+  <linearGradient id="latar" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#081322"/><stop offset="1" stop-color="#0F2A44"/>
+  </linearGradient>
+  <radialGradient id="cahaya" cx="0.82" cy="0.18" r="0.6">
+    <stop offset="0" stop-color="#3BC9DB" stop-opacity="0.22"/>
+    <stop offset="1" stop-color="#3BC9DB" stop-opacity="0"/>
+  </radialGradient>
+  <pattern id="kisi" width="32" height="32" patternUnits="userSpaceOnUse">
+    <path d="M32 0H0V32" fill="none" stroke="#FFFFFF" stroke-opacity="0.045" stroke-width="1"/>
+  </pattern>
+  <marker id="panah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+    <path d="M0,1 L9,5 L0,9 z" fill="#8299B2"/>
+  </marker>
+</defs>
+<rect width="1280" height="640" fill="url(#latar)"/>
+<rect width="1280" height="640" fill="url(#kisi)"/>
+<rect width="1280" height="640" fill="url(#cahaya)"/>
+<line x1="1003.3" y1="79.2" x2="951.7" y2="100.3" stroke="#3BC9DB" stroke-opacity="0.28" stroke-width="1.2"/>
+<line x1="1003.3" y1="79.2" x2="987.4" y2="148.0" stroke="#3BC9DB" stroke-opacity="0.28" stroke-width="1.2" stroke-dasharray="4 6"/>
+<line x1="1117.8" y1="58.8" x2="1077.6" y2="135.1" stroke="#3BC9DB" stroke-opacity="0.28" stroke-width="1.2" stroke-dasharray="4 6"/>
+<line x1="1117.8" y1="58.8" x2="1190.5" y2="115.3" stroke="#3BC9DB" stroke-opacity="0.28" stroke-width="1.2" stroke-dasharray="4 6"/>
+<line x1="1077.6" y1="135.1" x2="1128.1" y2="151.2" stroke="#3BC9DB" stroke-opacity="0.28" stroke-width="1.2" stroke-dasharray="4 6"/>
+<line x1="1077.6" y1="135.1" x2="1070.4" y2="200.6" stroke="#3BC9DB" stroke-opacity="0.28" stroke-width="1.2"/>
+<line x1="910.3" y1="171.9" x2="953.3" y2="191.2" stroke="#3BC9DB" stroke-opacity="0.28" stroke-width="1.2" stroke-dasharray="4 6"/>
+<line x1="910.3" y1="171.9" x2="911.2" y2="222.4" stroke="#3BC9DB" stroke-opacity="0.28" stroke-width="1.2"/>
+<line x1="914.4" y1="63.6" x2="951.7" y2="100.3" stroke="#3BC9DB" stroke-opacity="0.28" stroke-width="1.2"/>
+<line x1="914.4" y1="63.6" x2="1003.3" y2="79.2" stroke="#3BC9DB" stroke-opacity="0.28" stroke-width="1.2"/>
+<line x1="1038.6" y1="255.0" x2="1070.4" y2="200.6" stroke="#3BC9DB" stroke-opacity="0.28" stroke-width="1.2"/>
+<line x1="1038.6" y1="255.0" x2="1000.0" y2="192.2" stroke="#3BC9DB" stroke-opacity="0.28" stroke-width="1.2"/>
+<line x1="1109.6" y1="286.4" x2="1184.0" y2="285.6" stroke="#3BC9DB" stroke-opacity="0.28" stroke-width="1.2"/>
+<line x1="1109.6" y1="286.4" x2="1038.6" y2="255.0" stroke="#3BC9DB" stroke-opacity="0.28" stroke-width="1.2"/>
+<line x1="1231.7" y1="52.1" x2="1190.5" y2="115.3" stroke="#3BC9DB" stroke-opacity="0.28" stroke-width="1.2" stroke-dasharray="4 6"/>
+<line x1="1231.7" y1="52.1" x2="1117.8" y2="58.8" stroke="#3BC9DB" stroke-opacity="0.28" stroke-width="1.2"/>
+<line x1="1190.5" y1="115.3" x2="1128.1" y2="151.2" stroke="#3BC9DB" stroke-opacity="0.28" stroke-width="1.2" stroke-dasharray="4 6"/>
+<line x1="953.3" y1="191.2" x2="1000.0" y2="192.2" stroke="#3BC9DB" stroke-opacity="0.28" stroke-width="1.2"/>
+<line x1="1000.0" y1="192.2" x2="987.4" y2="148.0" stroke="#3BC9DB" stroke-opacity="0.28" stroke-width="1.2"/>
+<line x1="1168.0" y1="221.7" x2="1223.6" y2="219.5" stroke="#3BC9DB" stroke-opacity="0.28" stroke-width="1.2"/>
+<line x1="1168.0" y1="221.7" x2="1184.0" y2="285.6" stroke="#3BC9DB" stroke-opacity="0.28" stroke-width="1.2"/>
+<line x1="911.2" y1="222.4" x2="898.9" y2="267.3" stroke="#3BC9DB" stroke-opacity="0.28" stroke-width="1.2" stroke-dasharray="4 6"/>
+<line x1="987.4" y1="148.0" x2="953.3" y2="191.2" stroke="#3BC9DB" stroke-opacity="0.28" stroke-width="1.2" stroke-dasharray="4 6"/>
+<line x1="1223.6" y1="219.5" x2="1184.0" y2="285.6" stroke="#3BC9DB" stroke-opacity="0.28" stroke-width="1.2" stroke-dasharray="4 6"/>
+<line x1="898.9" y1="267.3" x2="953.3" y2="191.2" stroke="#3BC9DB" stroke-opacity="0.28" stroke-width="1.2"/>
+<circle cx="1003.3" cy="79.2" r="5.5" fill="#3BC9DB" fill-opacity="0.75"/>
+<circle cx="1003.3" cy="79.2" r="11" fill="none" stroke="#3BC9DB" stroke-opacity="0.25"/>
+<circle cx="1117.8" cy="58.8" r="3.2" fill="#3BC9DB" fill-opacity="0.35"/>
+<circle cx="1077.6" cy="135.1" r="3.2" fill="#3BC9DB" fill-opacity="0.35"/>
+<circle cx="910.3" cy="171.9" r="3.2" fill="#3BC9DB" fill-opacity="0.35"/>
+<circle cx="914.4" cy="63.6" r="5.5" fill="#3BC9DB" fill-opacity="0.75"/>
+<circle cx="914.4" cy="63.6" r="11" fill="none" stroke="#3BC9DB" stroke-opacity="0.25"/>
+<circle cx="1038.6" cy="255.0" r="3.2" fill="#3BC9DB" fill-opacity="0.35"/>
+<circle cx="1109.6" cy="286.4" r="3.2" fill="#3BC9DB" fill-opacity="0.35"/>
+<circle cx="1231.7" cy="52.1" r="3.2" fill="#3BC9DB" fill-opacity="0.35"/>
+<circle cx="1190.5" cy="115.3" r="5.5" fill="#3BC9DB" fill-opacity="0.75"/>
+<circle cx="1190.5" cy="115.3" r="11" fill="none" stroke="#3BC9DB" stroke-opacity="0.25"/>
+<circle cx="953.3" cy="191.2" r="3.2" fill="#3BC9DB" fill-opacity="0.35"/>
+<circle cx="1128.1" cy="151.2" r="3.2" fill="#3BC9DB" fill-opacity="0.35"/>
+<circle cx="1000.0" cy="192.2" r="3.2" fill="#3BC9DB" fill-opacity="0.35"/>
+<circle cx="1168.0" cy="221.7" r="5.5" fill="#3BC9DB" fill-opacity="0.75"/>
+<circle cx="1168.0" cy="221.7" r="11" fill="none" stroke="#3BC9DB" stroke-opacity="0.25"/>
+<circle cx="1184.0" cy="285.6" r="3.2" fill="#3BC9DB" fill-opacity="0.35"/>
+<circle cx="911.2" cy="222.4" r="3.2" fill="#3BC9DB" fill-opacity="0.35"/>
+<circle cx="987.4" cy="148.0" r="3.2" fill="#3BC9DB" fill-opacity="0.35"/>
+<circle cx="951.7" cy="100.3" r="5.5" fill="#3BC9DB" fill-opacity="0.75"/>
+<circle cx="951.7" cy="100.3" r="11" fill="none" stroke="#3BC9DB" stroke-opacity="0.25"/>
+<circle cx="1223.6" cy="219.5" r="3.2" fill="#3BC9DB" fill-opacity="0.35"/>
+<circle cx="1070.4" cy="200.6" r="3.2" fill="#3BC9DB" fill-opacity="0.35"/>
+<circle cx="898.9" cy="267.3" r="3.2" fill="#3BC9DB" fill-opacity="0.35"/>
+<rect x="970.5" y="84.8" width="14" height="10" rx="2.5" fill="#FFD43B" fill-opacity="0.85"/>
+<rect x="1147.1" y="82.1" width="14" height="10" rx="2.5" fill="#FFD43B" fill-opacity="0.85"/>
+<rect x="924.8" y="176.6" width="14" height="10" rx="2.5" fill="#FFD43B" fill-opacity="0.85"/>
+<text x="80" y="92" font-family="'DejaVu Sans Mono', monospace" font-size="15" font-weight="600" fill="#3BC9DB" text-anchor="start" letter-spacing="2">PERSIMPANGAN TEKNOLOGI  ·  KEMANUSIAAN #1</text>
+<text x="80" y="160" font-family="'Inter Display', Inter, 'DejaVu Sans', sans-serif" font-size="66" font-weight="700" fill="#F1F5F9" text-anchor="start" letter-spacing="-1">triage-air-offline</text>
+<text x="80" y="206" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="24" font-weight="400" fill="#B4C4D6" text-anchor="start">Sinkronisasi triase korban dan logistik bencana berbasis CRDT,</text>
+<text x="80" y="240" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="24" font-weight="400" fill="#B4C4D6" text-anchor="start">tetap mencatat dan bertukar data tanpa jaringan.</text>
+<rect x="80" y="272" width="168" height="54" rx="10" fill="#B71C1C"/>
+<text x="98" y="297" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="start" letter-spacing="1.2">MERAH</text>
+<text x="98" y="317" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="14" font-weight="400" fill="#FFFFFF" fill-opacity="0.9" text-anchor="start">Segera</text>
+<rect x="258" y="272" width="168" height="54" rx="10" fill="#F9A825"/>
+<text x="276" y="297" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="17" font-weight="700" fill="#1A1A1A" text-anchor="start" letter-spacing="1.2">KUNING</text>
+<text x="276" y="317" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="14" font-weight="400" fill="#1A1A1A" fill-opacity="0.9" text-anchor="start">Dapat ditunda</text>
+<rect x="436" y="272" width="168" height="54" rx="10" fill="#1B5E20"/>
+<text x="454" y="297" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="start" letter-spacing="1.2">HIJAU</text>
+<text x="454" y="317" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="14" font-weight="400" fill="#FFFFFF" fill-opacity="0.9" text-anchor="start">Ringan</text>
+<rect x="614" y="272" width="168" height="54" rx="10" fill="#212121" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1.5"/>
+<text x="632" y="297" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="start" letter-spacing="1.2">HITAM</text>
+<text x="632" y="317" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="14" font-weight="400" fill="#FFFFFF" fill-opacity="0.9" text-anchor="start">Harapan kecil</text>
+<clipPath id="kartu80360"><rect x="80" y="360" width="342" height="176" rx="14"/></clipPath>
+<rect x="80" y="360" width="342" height="176" rx="14" fill="#FFFFFF" fill-opacity="0.055" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1.2"/>
+<rect x="80" y="360" width="342" height="5" fill="#4DABF7" clip-path="url(#kartu80360)"/>
+<text x="104" y="404" font-family="'Inter Display', Inter, 'DejaVu Sans', sans-serif" font-size="24" font-weight="700" fill="#F1F5F9" text-anchor="start">Core</text>
+<text x="104" y="430" font-family="'DejaVu Sans Mono', monospace" font-size="15" font-weight="500" fill="#4DABF7" text-anchor="start">triage-core</text>
+<circle cx="108" cy="460.5" r="3" fill="#4DABF7"/>
+<text x="122" y="466" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="16" font-weight="400" fill="#B4C4D6" text-anchor="start">Domain, CRDT, HLC, START</text>
+<circle cx="108" cy="485.5" r="3" fill="#4DABF7"/>
+<text x="122" y="491" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="16" font-weight="400" fill="#B4C4D6" text-anchor="start">Bundle berprioritas P0–P2</text>
+<circle cx="108" cy="510.5" r="3" fill="#4DABF7"/>
+<text x="122" y="516" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="16" font-weight="400" fill="#B4C4D6" text-anchor="start">Rust murni, tanpa I/O</text>
+<clipPath id="kartu469360"><rect x="469" y="360" width="342" height="176" rx="14"/></clipPath>
+<rect x="469" y="360" width="342" height="176" rx="14" fill="#FFFFFF" fill-opacity="0.055" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1.2"/>
+<rect x="469" y="360" width="342" height="5" fill="#3BC9DB" clip-path="url(#kartu469360)"/>
+<text x="493" y="404" font-family="'Inter Display', Inter, 'DejaVu Sans', sans-serif" font-size="24" font-weight="700" fill="#F1F5F9" text-anchor="start">Jembatan</text>
+<text x="493" y="430" font-family="'DejaVu Sans Mono', monospace" font-size="15" font-weight="500" fill="#3BC9DB" text-anchor="start">triage-wasm · triage-cli</text>
+<circle cx="497" cy="460.5" r="3" fill="#3BC9DB"/>
+<text x="511" y="466" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="16" font-weight="400" fill="#B4C4D6" text-anchor="start">WebAssembly untuk peramban</text>
+<circle cx="497" cy="485.5" r="3" fill="#3BC9DB"/>
+<text x="511" y="491" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="16" font-weight="400" fill="#B4C4D6" text-anchor="start">CLI untuk laptop posko</text>
+<circle cx="497" cy="510.5" r="3" fill="#3BC9DB"/>
+<text x="511" y="516" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="16" font-weight="400" fill="#B4C4D6" text-anchor="start">Format paket yang sama</text>
+<clipPath id="kartu858360"><rect x="858" y="360" width="342" height="176" rx="14"/></clipPath>
+<rect x="858" y="360" width="342" height="176" rx="14" fill="#FFFFFF" fill-opacity="0.055" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1.2"/>
+<rect x="858" y="360" width="342" height="5" fill="#B197FC" clip-path="url(#kartu858360)"/>
+<text x="882" y="404" font-family="'Inter Display', Inter, 'DejaVu Sans', sans-serif" font-size="24" font-weight="700" fill="#F1F5F9" text-anchor="start">Adapter</text>
+<text x="882" y="430" font-family="'DejaVu Sans Mono', monospace" font-size="15" font-weight="500" fill="#B197FC" text-anchor="start">web/ · berkas .tao</text>
+<circle cx="886" cy="460.5" r="3" fill="#B197FC"/>
+<text x="900" y="466" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="16" font-weight="400" fill="#B4C4D6" text-anchor="start">UI TypeScript, IndexedDB</text>
+<circle cx="886" cy="485.5" r="3" fill="#B197FC"/>
+<text x="900" y="491" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="16" font-weight="400" fill="#B4C4D6" text-anchor="start">Paket via USB, LAN, kurir</text>
+<circle cx="886" cy="510.5" r="3" fill="#B197FC"/>
+<text x="900" y="516" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="16" font-weight="400" fill="#B4C4D6" text-anchor="start">Tanpa server pusat</text>
+<line x1="428" y1="448.0" x2="463" y2="448.0" stroke="#8299B2" stroke-width="2" marker-end="url(#panah)"/>
+<line x1="817" y1="448.0" x2="852" y2="448.0" stroke="#8299B2" stroke-width="2" marker-end="url(#panah)"/>
+<line x1="80" y1="570" x2="1200" y2="570" stroke="#FFFFFF" stroke-opacity="0.1"/>
+<text x="80" y="600" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="17" font-weight="500" fill="#8299B2" text-anchor="start">Rust  ·  WebAssembly  ·  TypeScript  ·  Apache-2.0</text>
+<text x="1200" y="600" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="17" font-weight="500" fill="#8299B2" text-anchor="end">START  ·  UU No. 24 Tahun 2007</text>
+</svg>

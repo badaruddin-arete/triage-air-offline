@@ -1,0 +1,115 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  RUSTFLAGS: -D warnings
+
+jobs:
+  rust:
+    name: Rust ${{ matrix.toolchain }} (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        toolchain: [stable]
+        include:
+          - os: ubuntu-latest
+            toolchain: "1.88"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: ${{ matrix.toolchain }}
+          components: rustfmt, clippy
+      - name: Format
+        if: matrix.toolchain == 'stable'
+        run: cargo +${{ matrix.toolchain }} fmt --all --check
+      - name: Clippy
+        run: cargo +${{ matrix.toolchain }} clippy --workspace --all-targets -- -D warnings
+      - name: Pengujian unit, properti, dan skenario
+        run: cargo +${{ matrix.toolchain }} test --workspace
+
+  cakupan:
+    name: Cakupan triage-core
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: llvm-tools-preview
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-llvm-cov
+      - name: Cakupan minimal 85% baris
+        run: cargo llvm-cov -p triage-core --fail-under-lines 85 --lcov --output-path lcov-rust.info
+      - uses: codecov/codecov-action@v7
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          files: lcov-rust.info
+          flags: rust
+          fail_ci_if_error: false
+
+  wasm:
+    name: WebAssembly
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+          components: clippy
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: wasm-bindgen@0.2.130
+      - name: Clippy untuk target wasm32
+        run: cargo clippy -p triage-wasm --target wasm32-unknown-unknown --all-targets -- -D warnings
+      - name: Pengujian wasm-bindgen-test
+        run: cargo test -p triage-wasm --target wasm32-unknown-unknown
+
+  web:
+    name: Antarmuka web (tsc strict, Vitest)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: wasm-bindgen@0.2.130
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - name: Bangun modul WASM
+        run: npm run wasm
+      - name: Pemeriksaan tipe
+        run: npm run typecheck
+      - name: Pengujian dan cakupan domain (minimal 85%)
+        run: npm test
+      - name: Kompilasi
+        run: npm run build
+      - uses: codecov/codecov-action@v7
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          files: web/coverage/lcov.info
+          flags: web
+          fail_ci_if_error: false

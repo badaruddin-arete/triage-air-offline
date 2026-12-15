@@ -1,0 +1,24 @@
+{
+  "name": "triage-air-offline-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Antarmuka peramban luring untuk triage-air-offline.",
+  "license": "Apache-2.0",
+  "author": "M. Badaruddin",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "wasm": "node scripts/wasm.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "build": "tsc -p tsconfig.build.json && node scripts/salin-pkg.mjs",
+    "test": "vitest run --coverage"
+  },
+  "devDependencies": {
+    "@vitest/coverage-v8": "5.1.2",
+    "fast-check": "4.11.0",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}

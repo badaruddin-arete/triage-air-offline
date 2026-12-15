@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'" />
+    <title>triage-air-offline</title>
+    <style>
+      body { font-family: system-ui, sans-serif; margin: 1rem; max-width: 60rem; color: #1a1a1a; }
+      fieldset { margin-bottom: 1rem; }
+      label { display: block; margin: 0.25rem 0; }
+      table { border-collapse: collapse; width: 100%; }
+      td, th { border: 1px solid #b0bec5; padding: 0.4rem; text-align: left; }
+      #pesan[data-jenis="galat"] { color: #b71c1c; font-weight: 600; }
+      button { min-height: 2.75rem; }
+    </style>
+  </head>
+  <body>
+    <h1>Triase luring</h1>
+    <p>Replika perangkat: <strong id="id-replika">-</strong>. Data hanya tersimpan di perangkat ini sampai ditukar melalui paket.</p>
+    <p id="pesan" role="status" aria-live="polite"></p>
+
+    <form id="form-triase">
+      <fieldset>
+        <legend>Triase korban</legend>
+        <label>ID kartu triase <input id="id-kartu" required autocomplete="off" /></label>
+        <label>Kategori
+          <select id="kategori">
+            <option value="START">Hitung dengan START</option>
+            <option value="MERAH">MERAH</option>
+            <option value="KUNING">KUNING</option>
+            <option value="HIJAU">HIJAU</option>
+            <option value="HITAM">HITAM</option>
+          </select>
+        </label>
+        <label><input type="checkbox" id="dapat-berjalan" /> Dapat berjalan</label>
+        <label><input type="checkbox" id="bernapas" checked /> Bernapas spontan</label>
+        <label><input type="checkbox" id="bernapas-setelah-dibuka" /> Bernapas setelah jalan napas dibuka</label>
+        <label>Laju napas per menit <input id="laju-napas" inputmode="numeric" /></label>
+        <label><input type="checkbox" id="nadi-radial" checked /> Nadi radial teraba</label>
+        <label>Pengisian kapiler (detik) <input id="kapiler" inputmode="decimal" /></label>
+        <label><input type="checkbox" id="ikuti-perintah" checked /> Mengikuti perintah sederhana</label>
+        <label>Status
+          <select id="status">
+            <option value="">Tidak diubah</option>
+            <option value="DITEMUKAN">Ditemukan</option>
+            <option value="DIEVAKUASI">Dievakuasi</option>
+            <option value="DIRAWAT">Dirawat</option>
+            <option value="DIRUJUK">Dirujuk</option>
+          </select>
+        </label>
+        <button type="submit">Catat triase</button>
+      </fieldset>
+    </form>
+
+    <form id="form-stok">
+      <fieldset>
+        <legend>Logistik</legend>
+        <label>Kode posko <input id="posko" required /></label>
+        <label>Kode barang <input id="barang" required /></label>
+        <label>Jumlah <input id="jumlah-stok" type="number" min="0" step="1" required /></label>
+        <label>Jenis
+          <select id="arah-stok">
+            <option value="masuk">Barang masuk</option>
+            <option value="keluar">Barang keluar</option>
+            <option value="minta">Ajukan permintaan</option>
+          </select>
+        </label>
+        <button type="submit">Catat logistik</button>
+      </fieldset>
+    </form>
+
+    <fieldset>
+      <legend>Pertukaran paket</legend>
+      <button type="button" id="tombol-ringkasan">Unduh ringkasan sinkron perangkat ini</button>
+      <label>Ringkasan perangkat tujuan <input type="file" id="berkas-ringkasan-peer" /></label>
+      <button type="button" id="tombol-ekspor">Siapkan paket</button>
+      <label>Paket masuk <input type="file" id="berkas-paket" /></label>
+      <button type="button" id="tombol-impor">Terapkan paket</button>
+    </fieldset>
+
+    <h2>Ringkasan pengkajian cepat</h2>
+    <ul id="ringkasan"></ul>
+    <button type="button" id="tombol-csv">Unduh CSV korban</button>
+
+    <h2>Daftar korban</h2>
+    <table>
+      <thead><tr><th>ID kartu</th><th>Kategori</th><th>Status</th><th>Kode wilayah</th></tr></thead>
+      <tbody id="badan-korban"></tbody>
+    </table>
+    <script type="module" src="./dist/src/ui/main.js"></script>
+  </body>
+</html>

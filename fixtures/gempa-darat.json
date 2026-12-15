@@ -1,0 +1,9 @@
+[
+  { "replika": 11, "waktu_ms": 1000, "operasi": { "AturLokasi": { "id": "CJ-0007", "lokasi": "32.03.21.2001" } } },
+  { "replika": 11, "waktu_ms": 1200, "operasi": { "NilaiTriase": { "id": "CJ-0007", "kategori": "KUNING" } } },
+  { "replika": 12, "waktu_ms": 1300, "operasi": { "NilaiTriase": { "id": "CJ-0007", "kategori": "MERAH" } } },
+  { "replika": 12, "waktu_ms": 1400, "operasi": { "UbahStatus": { "id": "CJ-0007", "status": "DITEMUKAN" } } },
+  { "replika": 11, "waktu_ms": 1500, "operasi": { "TambahPenanda": { "id": "CJ-0007", "penanda": "LANJUT_USIA" } } },
+  { "replika": 12, "waktu_ms": 1600, "operasi": { "NilaiTriase": { "id": "CJ-0011", "kategori": "HIJAU" } } },
+  { "replika": 12, "waktu_ms": 1700, "operasi": { "AturLokasi": { "id": "CJ-0011", "lokasi": "32.03.21.2002" } } }
+]

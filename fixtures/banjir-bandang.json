@@ -1,0 +1,246 @@
+[
+ {
+  "replika": 21,
+  "waktu_ms": 10100,
+  "operasi": {
+   "AturLokasi": {
+    "id": "BB-0001",
+    "lokasi": "32.01.10.2003"
+   }
+  }
+ },
+ {
+  "replika": 21,
+  "waktu_ms": 10200,
+  "operasi": {
+   "NilaiTriase": {
+    "id": "BB-0001",
+    "kategori": "MERAH"
+   }
+  }
+ },
+ {
+  "replika": 22,
+  "waktu_ms": 10300,
+  "operasi": {
+   "AturLokasi": {
+    "id": "BB-0002",
+    "lokasi": "32.01.10.2004"
+   }
+  }
+ },
+ {
+  "replika": 22,
+  "waktu_ms": 10400,
+  "operasi": {
+   "NilaiTriase": {
+    "id": "BB-0002",
+    "kategori": "HIJAU"
+   }
+  }
+ },
+ {
+  "replika": 21,
+  "waktu_ms": 10500,
+  "operasi": {
+   "AturLokasi": {
+    "id": "BB-0003",
+    "lokasi": "32.01.10.2003"
+   }
+  }
+ },
+ {
+  "replika": 21,
+  "waktu_ms": 10600,
+  "operasi": {
+   "NilaiTriase": {
+    "id": "BB-0003",
+    "kategori": "KUNING"
+   }
+  }
+ },
+ {
+  "replika": 22,
+  "waktu_ms": 10700,
+  "operasi": {
+   "AturLokasi": {
+    "id": "BB-0004",
+    "lokasi": "32.01.10.2004"
+   }
+  }
+ },
+ {
+  "replika": 22,
+  "waktu_ms": 10800,
+  "operasi": {
+   "NilaiTriase": {
+    "id": "BB-0004",
+    "kategori": "HIJAU"
+   }
+  }
+ },
+ {
+  "replika": 21,
+  "waktu_ms": 10900,
+  "operasi": {
+   "AturLokasi": {
+    "id": "BB-0005",
+    "lokasi": "32.01.10.2003"
+   }
+  }
+ },
+ {
+  "replika": 21,
+  "waktu_ms": 11000,
+  "operasi": {
+   "NilaiTriase": {
+    "id": "BB-0005",
+    "kategori": "HIJAU"
+   }
+  }
+ },
+ {
+  "replika": 22,
+  "waktu_ms": 11100,
+  "operasi": {
+   "AturLokasi": {
+    "id": "BB-0006",
+    "lokasi": "32.01.10.2004"
+   }
+  }
+ },
+ {
+  "replika": 22,
+  "waktu_ms": 11200,
+  "operasi": {
+   "NilaiTriase": {
+    "id": "BB-0006",
+    "kategori": "MERAH"
+   }
+  }
+ },
+ {
+  "replika": 22,
+  "waktu_ms": 11300,
+  "operasi": {
+   "TambahPenanda": {
+    "id": "BB-0004",
+    "penanda": "HAMIL_MENYUSUI"
+   }
+  }
+ },
+ {
+  "replika": 21,
+  "waktu_ms": 11400,
+  "operasi": {
+   "AjukanPermintaan": {
+    "posko": "POSKO-SUKAMAJU",
+    "barang": "AIR_BERSIH_L",
+    "jumlah": 500
+   }
+  }
+ },
+ {
+  "replika": 21,
+  "waktu_ms": 11500,
+  "operasi": {
+   "AjukanPermintaan": {
+    "posko": "POSKO-SUKAMAJU",
+    "barang": "OBAT_ORALIT",
+    "jumlah": 100
+   }
+  }
+ },
+ {
+  "replika": 21,
+  "waktu_ms": 11600,
+  "operasi": {
+   "AjukanPermintaan": {
+    "posko": "POSKO-SUKAMAJU",
+    "barang": "TERPAL_LEMBAR",
+    "jumlah": 40
+   }
+  }
+ },
+ {
+  "replika": 21,
+  "waktu_ms": 11700,
+  "operasi": {
+   "AjukanPermintaan": {
+    "posko": "POSKO-SUKAMAJU",
+    "barang": "MI_INSTAN_DUS",
+    "jumlah": 30
+   }
+  }
+ },
+ {
+  "replika": 21,
+  "waktu_ms": 11800,
+  "operasi": {
+   "StokMasuk": {
+    "kunci": {
+     "posko": "POSKO-SUKAMAJU",
+     "barang": "SELIMUT_LEMBAR"
+    },
+    "jumlah": 60
+   }
+  }
+ },
+ {
+  "replika": 22,
+  "waktu_ms": 11900,
+  "operasi": {
+   "AjukanPermintaan": {
+    "posko": "POSKO-CIBEBER",
+    "barang": "AIR_BERSIH_L",
+    "jumlah": 500
+   }
+  }
+ },
+ {
+  "replika": 22,
+  "waktu_ms": 12000,
+  "operasi": {
+   "AjukanPermintaan": {
+    "posko": "POSKO-CIBEBER",
+    "barang": "OBAT_ORALIT",
+    "jumlah": 100
+   }
+  }
+ },
+ {
+  "replika": 22,
+  "waktu_ms": 12100,
+  "operasi": {
+   "AjukanPermintaan": {
+    "posko": "POSKO-CIBEBER",
+    "barang": "TERPAL_LEMBAR",
+    "jumlah": 40
+   }
+  }
+ },
+ {
+  "replika": 22,
+  "waktu_ms": 12200,
+  "operasi": {
+   "AjukanPermintaan": {
+    "posko": "POSKO-CIBEBER",
+    "barang": "MI_INSTAN_DUS",
+    "jumlah": 30
+   }
+  }
+ },
+ {
+  "replika": 22,
+  "waktu_ms": 12300,
+  "operasi": {
+   "StokMasuk": {
+    "kunci": {
+     "posko": "POSKO-CIBEBER",
+     "barang": "SELIMUT_LEMBAR"
+    },
+    "jumlah": 60
+   }
+  }
+ }
+]

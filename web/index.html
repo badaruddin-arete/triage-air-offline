@@ -4,90 +4,300 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'" />
+    <meta name="theme-color" content="#16313A" />
     <title>triage-air-offline</title>
     <style>
-      body { font-family: system-ui, sans-serif; margin: 1rem; max-width: 60rem; color: #1a1a1a; }
-      fieldset { margin-bottom: 1rem; }
-      label { display: block; margin: 0.25rem 0; }
-      table { border-collapse: collapse; width: 100%; }
-      td, th { border: 1px solid #b0bec5; padding: 0.4rem; text-align: left; }
-      #pesan[data-jenis="galat"] { color: #b71c1c; font-weight: 600; }
-      button { min-height: 2.75rem; }
+      :root {
+        --tinta: #16222B;
+        --tinta-lembut: #4A5A66;
+        --kertas: #FFFFFF;
+        --latar: #EEF2F4;
+        --garis: #C5D0D8;
+        --kepala: #16313A;
+        --tindakan: #0B5D6B;
+        --tindakan-gelap: #08454F;
+        --merah: #B71C1C;
+        --kuning: #F9A825;
+        --hijau: #1B5E20;
+        --hitam: #212121;
+        --galat-latar: #FDECEA;
+        --info-latar: #E3F1F3;
+        --fokus: #F9A825;
+        color-scheme: light;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--latar);
+        color: var(--tinta);
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+        font-size: 1rem;
+        line-height: 1.5;
+      }
+      .kepala { background: var(--kepala); color: #FFFFFF; }
+      .kepala-isi {
+        max-width: 72rem;
+        margin: 0 auto;
+        padding: 1.25rem 1rem 1rem;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: end;
+        justify-content: space-between;
+        gap: 0.75rem 2rem;
+      }
+      h1 { margin: 0; font-size: 1.75rem; line-height: 1.2; letter-spacing: -0.01em; }
+      .kepala p { margin: 0.25rem 0 0; color: #C9DCE1; }
+      .replika {
+        display: inline-flex;
+        align-items: baseline;
+        gap: 0.5rem;
+        padding: 0.4rem 0.75rem;
+        border: 1px solid #3E6470;
+        border-radius: 0.5rem;
+        font-variant-numeric: tabular-nums;
+      }
+      .replika strong { color: #FFFFFF; font-size: 1.1rem; }
+      .kunci {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .kunci li { padding: 0.45rem 1rem; font-size: 0.875rem; font-weight: 600; }
+      .kunci li span { font-weight: 400; }
+      .k-merah { background: var(--merah); color: #FFFFFF; }
+      .k-kuning { background: var(--kuning); color: #1A1A1A; }
+      .k-hijau { background: var(--hijau); color: #FFFFFF; }
+      .k-hitam { background: var(--hitam); color: #FFFFFF; }
+      .tata {
+        max-width: 72rem;
+        margin: 0 auto;
+        padding: 1rem;
+        display: grid;
+        gap: 1rem;
+      }
+      .catatan { margin: 0; color: var(--tinta-lembut); font-size: 0.9375rem; }
+      #pesan { margin: 0; padding: 0.75rem 1rem; border-radius: 0.5rem; border-left: 0.35rem solid var(--tindakan); background: var(--info-latar); font-weight: 500; }
+      #pesan:empty { display: none; }
+      #pesan[data-jenis="galat"] { border-left-color: var(--merah); background: var(--galat-latar); color: #8E1515; font-weight: 600; }
+      .panel {
+        margin: 0;
+        padding: 1rem 1.25rem 1.25rem;
+        background: var(--kertas);
+        border: 1px solid var(--garis);
+        border-radius: 0.75rem;
+        min-width: 0;
+      }
+      fieldset.panel { border: 1px solid var(--garis); }
+      .panel legend, .panel h2 {
+        font-size: 1.125rem;
+        font-weight: 700;
+        margin: 0;
+        padding: 0;
+      }
+      .panel legend { float: left; width: 100%; margin-bottom: 0.75rem; }
+      .panel legend + * { clear: both; }
+      .panel h2 { margin-bottom: 0.75rem; }
+      .panel-triase { border-top: 0.35rem solid var(--merah); }
+      .kolom-samping { display: grid; gap: 1rem; align-content: start; }
+      label { display: block; margin: 0 0 0.75rem; font-weight: 500; }
+      input:not([type="checkbox"]), select {
+        display: block;
+        width: 100%;
+        margin-top: 0.25rem;
+        min-height: 2.75rem;
+        padding: 0.5rem 0.75rem;
+        font: inherit;
+        color: var(--tinta);
+        background: var(--kertas);
+        border: 1px solid #8FA1AD;
+        border-radius: 0.5rem;
+      }
+      input[type="file"] { padding: 0.35rem; }
+      input[type="file"]::file-selector-button {
+        margin-right: 0.75rem;
+        min-height: 2rem;
+        padding: 0.25rem 0.75rem;
+        font: inherit;
+        color: var(--tindakan-gelap);
+        background: var(--info-latar);
+        border: 1px solid var(--tindakan);
+        border-radius: 0.375rem;
+        cursor: pointer;
+      }
+      .vital {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+        gap: 0 1rem;
+        margin: 0.25rem 0 0.75rem;
+        padding: 0.75rem 0.75rem 0;
+        background: #F6F8F9;
+        border-radius: 0.5rem;
+      }
+      .pilihan { display: flex; align-items: center; gap: 0.6rem; min-height: 2.75rem; margin: 0 0 0.5rem; }
+      .pilihan input { width: 1.35rem; height: 1.35rem; margin: 0; accent-color: var(--tindakan); flex: none; }
+      .dua-kolom { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 0 1rem; }
+      button {
+        min-height: 2.75rem;
+        padding: 0.5rem 1.1rem;
+        font: inherit;
+        font-weight: 600;
+        color: var(--tindakan);
+        background: var(--kertas);
+        border: 1.5px solid var(--tindakan);
+        border-radius: 0.5rem;
+        cursor: pointer;
+      }
+      button:hover { background: var(--info-latar); }
+      button[type="submit"] { width: 100%; color: #FFFFFF; background: var(--tindakan); }
+      button[type="submit"]:hover { background: var(--tindakan-gelap); }
+      button:focus-visible, input:focus-visible, select:focus-visible {
+        outline: 3px solid var(--fokus);
+        outline-offset: 2px;
+      }
+      .langkah { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.75rem; }
+      .langkah li { padding-top: 0.75rem; border-top: 1px solid #E1E7EB; }
+      .langkah li:first-child { padding-top: 0; border-top: 0; }
+      .langkah h3 { margin: 0 0 0.5rem; font-size: 0.9375rem; color: var(--tinta-lembut); }
+      .langkah label { margin-bottom: 0.5rem; }
+      #ringkasan { margin: 0 0 1rem; padding-left: 1.25rem; }
+      #ringkasan li { margin-bottom: 0.25rem; }
+      .gulir { overflow-x: auto; border: 1px solid var(--garis); border-radius: 0.5rem; }
+      table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+      th, td { padding: 0.6rem 0.75rem; text-align: left; border-bottom: 1px solid #E1E7EB; }
+      thead th { background: #F6F8F9; font-size: 0.875rem; color: var(--tinta-lembut); border-bottom: 1px solid var(--garis); }
+      tbody tr:last-child td { border-bottom: 0; }
+      tbody td:nth-child(2) { font-weight: 600; }
+      @media (min-width: 56rem) {
+        .tata { grid-template-columns: 3fr 2fr; align-items: start; }
+        .catatan, #pesan, .lebar { grid-column: 1 / -1; }
+      }
+      @media (max-width: 40rem) {
+        .kunci { grid-template-columns: repeat(2, 1fr); }
+        h1 { font-size: 1.5rem; }
+      }
     </style>
   </head>
   <body>
-    <h1>Triase luring</h1>
-    <p>Replika perangkat: <strong id="id-replika">-</strong>. Data hanya tersimpan di perangkat ini sampai ditukar melalui paket.</p>
-    <p id="pesan" role="status" aria-live="polite"></p>
+    <header class="kepala">
+      <div class="kepala-isi">
+        <div>
+          <h1>Triase luring</h1>
+          <p>Pencatatan korban dan logistik posko tanpa jaringan.</p>
+        </div>
+        <p class="replika">Replika perangkat <strong id="id-replika">-</strong></p>
+      </div>
+      <ul class="kunci" aria-label="Kunci warna kategori START">
+        <li class="k-merah">Merah <span>segera</span></li>
+        <li class="k-kuning">Kuning <span>dapat ditunda</span></li>
+        <li class="k-hijau">Hijau <span>ringan</span></li>
+        <li class="k-hitam">Hitam <span>harapan hidup kecil</span></li>
+      </ul>
+    </header>
 
-    <form id="form-triase">
-      <fieldset>
-        <legend>Triase korban</legend>
-        <label>ID kartu triase <input id="id-kartu" required autocomplete="off" /></label>
-        <label>Kategori
-          <select id="kategori">
-            <option value="START">Hitung dengan START</option>
-            <option value="MERAH">MERAH</option>
-            <option value="KUNING">KUNING</option>
-            <option value="HIJAU">HIJAU</option>
-            <option value="HITAM">HITAM</option>
-          </select>
-        </label>
-        <label><input type="checkbox" id="dapat-berjalan" /> Dapat berjalan</label>
-        <label><input type="checkbox" id="bernapas" checked /> Bernapas spontan</label>
-        <label><input type="checkbox" id="bernapas-setelah-dibuka" /> Bernapas setelah jalan napas dibuka</label>
-        <label>Laju napas per menit <input id="laju-napas" inputmode="numeric" /></label>
-        <label><input type="checkbox" id="nadi-radial" checked /> Nadi radial teraba</label>
-        <label>Pengisian kapiler (detik) <input id="kapiler" inputmode="decimal" /></label>
-        <label><input type="checkbox" id="ikuti-perintah" checked /> Mengikuti perintah sederhana</label>
-        <label>Status
-          <select id="status">
-            <option value="">Tidak diubah</option>
-            <option value="DITEMUKAN">Ditemukan</option>
-            <option value="DIEVAKUASI">Dievakuasi</option>
-            <option value="DIRAWAT">Dirawat</option>
-            <option value="DIRUJUK">Dirujuk</option>
-          </select>
-        </label>
-        <button type="submit">Catat triase</button>
-      </fieldset>
-    </form>
+    <main class="tata">
+      <p class="catatan">Data hanya tersimpan di perangkat ini sampai ditukar melalui paket.</p>
+      <p id="pesan" role="status" aria-live="polite"></p>
 
-    <form id="form-stok">
-      <fieldset>
-        <legend>Logistik</legend>
-        <label>Kode posko <input id="posko" required /></label>
-        <label>Kode barang <input id="barang" required /></label>
-        <label>Jumlah <input id="jumlah-stok" type="number" min="0" step="1" required /></label>
-        <label>Jenis
-          <select id="arah-stok">
-            <option value="masuk">Barang masuk</option>
-            <option value="keluar">Barang keluar</option>
-            <option value="minta">Ajukan permintaan</option>
-          </select>
-        </label>
-        <button type="submit">Catat logistik</button>
-      </fieldset>
-    </form>
+      <form id="form-triase">
+        <fieldset class="panel panel-triase">
+          <legend>Triase korban</legend>
+          <div class="dua-kolom">
+            <label>ID kartu triase <input id="id-kartu" required autocomplete="off" /></label>
+            <label>Kategori
+              <select id="kategori">
+                <option value="START">Hitung dengan START</option>
+                <option value="MERAH">MERAH</option>
+                <option value="KUNING">KUNING</option>
+                <option value="HIJAU">HIJAU</option>
+                <option value="HITAM">HITAM</option>
+              </select>
+            </label>
+          </div>
+          <div class="vital">
+            <label class="pilihan"><input type="checkbox" id="dapat-berjalan" /> Dapat berjalan</label>
+            <label class="pilihan"><input type="checkbox" id="bernapas" checked /> Bernapas spontan</label>
+            <label class="pilihan"><input type="checkbox" id="bernapas-setelah-dibuka" /> Bernapas setelah jalan napas dibuka</label>
+            <label class="pilihan"><input type="checkbox" id="nadi-radial" checked /> Nadi radial teraba</label>
+            <label class="pilihan"><input type="checkbox" id="ikuti-perintah" checked /> Mengikuti perintah sederhana</label>
+          </div>
+          <div class="dua-kolom">
+            <label>Laju napas per menit <input id="laju-napas" inputmode="numeric" /></label>
+            <label>Pengisian kapiler (detik) <input id="kapiler" inputmode="decimal" /></label>
+          </div>
+          <label>Status
+            <select id="status">
+              <option value="">Tidak diubah</option>
+              <option value="DITEMUKAN">Ditemukan</option>
+              <option value="DIEVAKUASI">Dievakuasi</option>
+              <option value="DIRAWAT">Dirawat</option>
+              <option value="DIRUJUK">Dirujuk</option>
+            </select>
+          </label>
+          <button type="submit">Catat triase</button>
+        </fieldset>
+      </form>
 
-    <fieldset>
-      <legend>Pertukaran paket</legend>
-      <button type="button" id="tombol-ringkasan">Unduh ringkasan sinkron perangkat ini</button>
-      <label>Ringkasan perangkat tujuan <input type="file" id="berkas-ringkasan-peer" /></label>
-      <button type="button" id="tombol-ekspor">Siapkan paket</button>
-      <label>Paket masuk <input type="file" id="berkas-paket" /></label>
-      <button type="button" id="tombol-impor">Terapkan paket</button>
-    </fieldset>
+      <div class="kolom-samping">
+        <form id="form-stok">
+          <fieldset class="panel">
+            <legend>Logistik</legend>
+            <div class="dua-kolom">
+              <label>Kode posko <input id="posko" required /></label>
+              <label>Kode barang <input id="barang" required /></label>
+            </div>
+            <div class="dua-kolom">
+              <label>Jumlah <input id="jumlah-stok" type="number" min="0" step="1" required /></label>
+              <label>Jenis
+                <select id="arah-stok">
+                  <option value="masuk">Barang masuk</option>
+                  <option value="keluar">Barang keluar</option>
+                  <option value="minta">Ajukan permintaan</option>
+                </select>
+              </label>
+            </div>
+            <button type="submit">Catat logistik</button>
+          </fieldset>
+        </form>
 
-    <h2>Ringkasan pengkajian cepat</h2>
-    <ul id="ringkasan"></ul>
-    <button type="button" id="tombol-csv">Unduh CSV korban</button>
+        <fieldset class="panel">
+          <legend>Pertukaran paket</legend>
+          <ol class="langkah">
+            <li>
+              <h3>1. Kirim ringkasan ke perangkat tujuan</h3>
+              <button type="button" id="tombol-ringkasan">Unduh ringkasan sinkron perangkat ini</button>
+            </li>
+            <li>
+              <h3>2. Siapkan paket untuk perangkat tujuan</h3>
+              <label>Ringkasan perangkat tujuan <input type="file" id="berkas-ringkasan-peer" /></label>
+              <button type="button" id="tombol-ekspor">Siapkan paket</button>
+            </li>
+            <li>
+              <h3>3. Terapkan paket yang diterima</h3>
+              <label>Paket masuk <input type="file" id="berkas-paket" /></label>
+              <button type="button" id="tombol-impor">Terapkan paket</button>
+            </li>
+          </ol>
+        </fieldset>
+      </div>
 
-    <h2>Daftar korban</h2>
-    <table>
-      <thead><tr><th>ID kartu</th><th>Kategori</th><th>Status</th><th>Kode wilayah</th></tr></thead>
-      <tbody id="badan-korban"></tbody>
-    </table>
+      <section class="panel lebar" aria-labelledby="judul-ringkasan">
+        <h2 id="judul-ringkasan">Ringkasan pengkajian cepat</h2>
+        <ul id="ringkasan"></ul>
+        <button type="button" id="tombol-csv">Unduh CSV korban</button>
+      </section>
+
+      <section class="panel lebar" aria-labelledby="judul-daftar">
+        <h2 id="judul-daftar">Daftar korban</h2>
+        <div class="gulir">
+          <table>
+            <thead><tr><th>ID kartu</th><th>Kategori</th><th>Status</th><th>Kode wilayah</th></tr></thead>
+            <tbody id="badan-korban"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
     <script type="module" src="./dist/src/ui/main.js"></script>
   </body>
 </html>

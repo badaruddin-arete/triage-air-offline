@@ -14,6 +14,8 @@ authors:
 repository-code: "https://github.com/badaruddin-arete/triage-air-offline"
 license: Apache-2.0
 version: 1.0.0
+doi: 10.5281/zenodo.25278115
+date-released: 2026-12-16
 keywords:
   - CRDT
   - offline-first

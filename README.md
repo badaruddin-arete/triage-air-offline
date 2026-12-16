@@ -6,6 +6,7 @@
 [![Lisensi: Apache-2.0](https://img.shields.io/badge/lisensi-Apache--2.0-blue.svg)](LICENSE)
 [![MSRV 1.88](https://img.shields.io/badge/MSRV-1.88-orange.svg)](Cargo.toml)
 [![Notion: pelacak riset](https://img.shields.io/badge/Notion-pelacak%20riset-000000?logo=notion&logoColor=white)](https://salt-pisces-192.notion.site/43795901f67181599887d190886a27c9)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25278115.svg)](https://doi.org/10.5281/zenodo.25278115)
 
 Sinkronisasi triase korban dan logistik bencana berbasis CRDT untuk perangkat yang bekerja tanpa jaringan.
 
@@ -25,7 +26,7 @@ Komponen:
 
 Status: versi 1.0.0, prototipe untuk evaluasi. Belum diuji dalam operasi tanggap darurat nyata.
 
-Demo antarmuka web (setelah GitHub Pages diaktifkan): <https://badaruddin-arete.github.io/triage-air-offline/>. Lencana DOI Zenodo ditambahkan setelah rilis v1.0.0 diarsipkan; langkahnya ada di [`docs/PANDUAN-UNGGAH.md`](docs/PANDUAN-UNGGAH.md).
+Demo antarmuka web: <https://badaruddin-arete.github.io/triage-air-offline/>.
 
 ## Masalah
 
@@ -313,7 +314,7 @@ Model ancaman dan cara melaporkan celah keamanan ada di [`SECURITY.md`](SECURITY
 
 ## Sitasi
 
-Metadata sitasi ada di [`CITATION.cff`](CITATION.cff) dan [`codemeta.json`](codemeta.json). DOI repositori akan ditambahkan setelah rilis v1.0.0 diarsipkan di Zenodo.
+Metadata sitasi ada di [`CITATION.cff`](CITATION.cff) dan [`codemeta.json`](codemeta.json). Arsip Zenodo memiliki DOI konsep [10.5281/zenodo.25278115](https://doi.org/10.5281/zenodo.25278115) yang selalu merujuk ke versi terbaru, serta DOI khusus rilis v1.0.0 [10.5281/zenodo.25278116](https://doi.org/10.5281/zenodo.25278116).
 
 ## Lisensi
 

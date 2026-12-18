@@ -1,5 +1,13 @@
 triage-air-offline
-Hak cipta 2026 M. Badaruddin
+Copyright 2026 M. Badaruddin
 
-Perangkat lunak ini dilisensikan di bawah Apache License, Version 2.0.
+Kode sumber dilisensikan di bawah Apache License, Version 2.0.
 Lihat berkas LICENSE untuk teks lisensi lengkap.
+
+Mulai versi 1.1.0, dokumentasi, data uji sintetis di fixtures/, diagram, dan
+materi non-kode asli lainnya dilisensikan di bawah Creative Commons
+Attribution 4.0 International (CC BY 4.0). Cakupan rinci dan teks lisensinya
+ada di berkas LICENSE-CONTENT.
+
+Dependensi pihak ketiga (crate Rust di Cargo.lock dan paket npm di
+web/package-lock.json) tetap mengikuti lisensi aslinya masing-masing.

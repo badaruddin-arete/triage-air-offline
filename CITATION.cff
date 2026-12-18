@@ -1,21 +1,31 @@
 cff-version: 1.2.0
-message: "Jika Anda memakai perangkat lunak ini, mohon sitasi dengan metadata berikut."
+message: >-
+  Jika Anda memakai perangkat lunak ini, mohon sitasi dengan metadata berikut.
+  Kode dilisensikan di bawah Apache-2.0 (LICENSE dan NOTICE); dokumentasi,
+  data uji sintetis di fixtures/, diagram, dan materi non-kode asli lainnya
+  dilisensikan di bawah CC BY 4.0 (LICENSE-CONTENT).
 title: "triage-air-offline: Sinkronisasi Triase Korban dan Logistik Bencana Berbasis CRDT"
 abstract: >-
   Mesin sinkronisasi luring untuk pencatatan triase korban (START, empat kelas)
   dan logistik posko pada fase tanggap darurat bencana. Data dicatat sebagai
   delta-state CRDT, dikemas sebagai bundle berprioritas, dan dipertukarkan
-  melalui kanal store-carry-forward tanpa koordinator pusat.
+  melalui kanal store-carry-forward tanpa koordinator pusat. Purwarupa riset
+  dan edukasi, bukan alat triase klinis maupun sistem tanggap darurat siap
+  pakai. Mulai versi 1.1.0, repositori memakai lisensi ganda: kode Rust,
+  WebAssembly, CLI, antarmuka web, dan konfigurasi di bawah Apache-2.0;
+  README, dokumentasi di docs/, skenario uji fiktif di fixtures/, dan diagram
+  di bawah CC BY 4.0. Dependensi pihak ketiga tetap mengikuti lisensi aslinya.
 type: software
 authors:
   - family-names: Badaruddin
     given-names: M.
     alias: badaruddin-arete
+    orcid: "https://orcid.org/0009-0003-4546-5522"
 repository-code: "https://github.com/badaruddin-arete/triage-air-offline"
 license: Apache-2.0
-version: 1.0.0
-doi: 10.5281/zenodo.25278115
-date-released: 2026-12-16
+version: "1.1.0"
+doi: "10.5281/zenodo.25278115"
+date-released: "2026-12-17"
 keywords:
   - CRDT
   - offline-first

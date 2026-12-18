@@ -3,7 +3,7 @@ resolver = "3"
 members = ["crates/triage-core", "crates/triage-wasm", "crates/triage-cli"]
 
 [workspace.package]
-version = "1.0.0"
+version = "1.1.0"
 edition = "2024"
 rust-version = "1.88"
 license = "Apache-2.0"
@@ -13,7 +13,7 @@ keywords = ["crdt", "offline-first", "triase", "bencana", "delay-tolerant"]
 categories = ["data-structures", "wasm"]
 
 [workspace.dependencies]
-triage-core = { path = "crates/triage-core", version = "1.0.0" }
+triage-core = { path = "crates/triage-core", version = "1.1.0" }
 serde = { version = "1.0.228", features = ["derive"] }
 ciborium = "0.2.2"
 blake3 = { version = "1.8.2", default-features = false, features = ["std"] }

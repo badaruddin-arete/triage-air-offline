@@ -3,8 +3,9 @@
   "@type": "SoftwareSourceCode",
   "name": "triage-air-offline",
   "description": "Mesin sinkronisasi luring berbasis delta-state CRDT untuk triase korban (START) dan logistik posko pada fase tanggap darurat bencana.",
-  "version": "1.0.0",
-  "license": "https://spdx.org/licenses/Apache-2.0",
+  "version": "1.1.0",
+  "dateModified": "2026-12-17",
+  "license": ["https://spdx.org/licenses/Apache-2.0", "https://spdx.org/licenses/CC-BY-4.0"],
   "codeRepository": "https://github.com/badaruddin-arete/triage-air-offline",
   "programmingLanguage": ["Rust", "TypeScript", "WebAssembly"],
   "runtimePlatform": ["Rust 1.88+", "Node.js 22+", "Peramban modern"],
@@ -12,6 +13,8 @@
   "author": [
     {
       "@type": "Person",
+      "@id": "https://orcid.org/0009-0003-4546-5522",
+      "identifier": "https://orcid.org/0009-0003-4546-5522",
       "givenName": "M.",
       "familyName": "Badaruddin",
       "alternateName": "badaruddin-arete"
@@ -24,5 +27,6 @@
     "https://doi.org/10.1109/GHTC.2017.8239239",
     "https://doi.org/10.1007/s12083-022-01416-2",
     "https://doi.org/10.1109/OJCOMS.2022.3192040"
-  ]
+  ],
+  "identifier": "https://doi.org/10.5281/zenodo.25278115"
 }

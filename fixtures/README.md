@@ -1,7 +1,8 @@
 # Data uji
 
 Seluruh data di folder ini fiktif. Nama desa, kode wilayah, ID kartu, dan jumlah barang dibuat
-untuk pengujian dan tidak menggambarkan kejadian bencana nyata.
+untuk pengujian dan tidak menggambarkan kejadian bencana nyata. Kode lokasi berformat kode wilayah
+(misalnya `32.03.21.2001`) bersifat ilustratif dan tidak merepresentasikan catatan korban maupun desa nyata.
 
 | Berkas | Skenario | Dipakai oleh |
 | --- | --- | --- |

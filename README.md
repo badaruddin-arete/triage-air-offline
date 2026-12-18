@@ -3,7 +3,8 @@
 [![CI](https://github.com/badaruddin-arete/triage-air-offline/actions/workflows/ci.yml/badge.svg)](https://github.com/badaruddin-arete/triage-air-offline/actions/workflows/ci.yml)
 [![Pages](https://github.com/badaruddin-arete/triage-air-offline/actions/workflows/pages.yml/badge.svg)](https://github.com/badaruddin-arete/triage-air-offline/actions/workflows/pages.yml)
 [![codecov](https://codecov.io/gh/badaruddin-arete/triage-air-offline/graph/badge.svg)](https://codecov.io/gh/badaruddin-arete/triage-air-offline)
-[![Lisensi: Apache-2.0](https://img.shields.io/badge/lisensi-Apache--2.0-blue.svg)](LICENSE)
+[![Lisensi kode: Apache-2.0](https://img.shields.io/badge/kode-Apache--2.0-blue.svg)](LICENSE)
+[![Lisensi konten: CC BY 4.0](https://img.shields.io/badge/konten-CC%20BY%204.0-lightgrey.svg)](LICENSE-CONTENT)
 [![MSRV 1.88](https://img.shields.io/badge/MSRV-1.88-orange.svg)](Cargo.toml)
 [![Notion: pelacak riset](https://img.shields.io/badge/Notion-pelacak%20riset-000000?logo=notion&logoColor=white)](https://salt-pisces-192.notion.site/43795901f67181599887d190886a27c9)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25278115.svg)](https://doi.org/10.5281/zenodo.25278115)
@@ -13,6 +14,9 @@ Sinkronisasi triase korban dan logistik bencana berbasis CRDT untuk perangkat ya
 ## Ringkasan
 
 `triage-air-offline` adalah mesin pencatatan dan sinkronisasi untuk fase tanggap darurat bencana. Setiap perangkat (ponsel relawan, laptop posko, perangkat puskesmas) mencatat triase korban dan stok logistik secara lokal tanpa koneksi. Ketika dua perangkat bertemu atau ketika kurir membawa berkas paket, perangkat bertukar perubahan yang belum dimiliki pihak lain. Setelah menerima himpunan perubahan yang sama, seluruh perangkat mencapai keadaan yang sama tanpa server pusat.
+
+> [!WARNING]
+> **Peringatan penggunaan.** `triage-air-offline` adalah purwarupa riset dan edukasi, **bukan alat triase klinis maupun sistem tanggap darurat siap pakai**. Perangkat lunak ini belum divalidasi di lapangan dan belum ditinjau oleh tenaga kesehatan atau BPBD. Keputusan medis dan operasi tanggap darurat tetap mengikuti prosedur resmi dan penilaian petugas yang berwenang. Peringatan ini bukan syarat tambahan lisensi.
 
 Komponen:
 
@@ -24,7 +28,7 @@ Komponen:
 | `web/` | Antarmuka peramban TypeScript (`tsc --strict`) dengan penyimpanan IndexedDB |
 | `fixtures/` | Skenario uji fiktif berlatar Indonesia |
 
-Status: versi 1.0.0, prototipe untuk evaluasi. Belum diuji dalam operasi tanggap darurat nyata.
+Status: versi 1.1.0, prototipe untuk evaluasi. Belum diuji dalam operasi tanggap darurat nyata.
 
 Demo antarmuka web: <https://badaruddin-arete.github.io/triage-air-offline/>.
 
@@ -284,24 +288,24 @@ Alur CI ada di [`.github/workflows/ci.yml`](.github/workflows/ci.yml): matriks U
 - **Antarmuka web belum diuji di peramban nyata.** Pengujian otomatis mencakup lapisan domain TypeScript dan kontrak modul WASM di Node.js.
 - **Belum divalidasi di lapangan.** Kebijakan prioritas dan algoritme START belum ditinjau oleh tenaga kesehatan atau BPBD.
 
-### Batasan Teknis v1.0 & Peta Jalan v1.1
+### Batasan Teknis & Peta Jalan
 
-Pada v1.0.0, payload belum dienkripsi dan antarmuka web belum memiliki Service Worker penuh. Keduanya keputusan lingkup rilis, bukan kelalaian.
+Pada seri v1.x, payload belum dienkripsi dan antarmuka web belum memiliki Service Worker penuh. Keduanya keputusan lingkup rilis, bukan kelalaian.
 
-Yang dijamin pada v1.0:
+Yang dijamin pada seri v1.x:
 
 - **Integritas state melalui metadata kausal CRDT.** Setiap delta membawa titik sebab-akibat (nomor replika dan nomor urut). Delta yang sudah dimiliki tidak diterapkan ulang, delta yang mengaku berasal dari replika penerima ditolak, dan replika yang menerima himpunan delta yang sama mencapai state yang sama.
 - **Deteksi kerusakan data.** Setiap bundle membawa hash BLAKE3; bundle yang hash-nya tidak cocok ditolak tanpa mengubah state.
 - **Batas ukuran masukan.** Paket di atas 64 MiB dan ringkasan sinkron di atas 16 MiB ditolak sebelum diurai.
 
-Yang belum dijamin pada v1.0:
+Yang belum dijamin pada seri v1.x:
 
 - **Keaslian asal data.** Metadata kausal dan BLAKE3 tidak membuktikan siapa pengirim delta. Pihak yang mengubah paket dapat menghitung ulang hash, dan replika jahat dapat mengirim delta atas nama replika lain atau stempel waktu jauh di masa depan yang memenangkan register LWW.
 - **Kerahasiaan.** Isi paket, berkas replika `*.tao`, dan IndexedDB dapat dibaca oleh siapa pun yang memegangnya.
 - **Operasi luring penuh di peramban.** Halaman harus dimuat dari server lokal karena belum ada Service Worker.
 - **Ukuran log.** Log delta tumbuh selama operasi berlangsung dan belum dipadatkan.
 
-Peta jalan v1.1:
+Peta jalan versi berikutnya:
 
 1. Tanda tangan kriptografis Ed25519 per perangkat pada setiap delta, dengan daftar kunci perangkat yang diizinkan per operasi.
 2. Enkripsi payload paket dan enkripsi saat diam untuk berkas replika serta IndexedDB.
@@ -310,7 +314,7 @@ Peta jalan v1.1:
 
 ## Keamanan
 
-Model ancaman dan cara melaporkan celah keamanan ada di [`SECURITY.md`](SECURITY.md). Langkah konfigurasi GitHub (Codecov, Pages, Dependabot, pelaporan celah privat, rilis, dan Zenodo) ada di [`docs/PANDUAN-UNGGAH.md`](docs/PANDUAN-UNGGAH.md).
+Model ancaman dan cara melaporkan celah keamanan ada di [`SECURITY.md`](SECURITY.md).
 
 ## Sitasi
 
@@ -318,4 +322,12 @@ Metadata sitasi ada di [`CITATION.cff`](CITATION.cff) dan [`codemeta.json`](code
 
 ## Lisensi
 
-Apache License 2.0. Lihat [`LICENSE`](LICENSE) dan [`NOTICE`](NOTICE).
+Hak cipta 2026 M. Badaruddin. Mulai versi 1.1.0, repositori ini memakai lisensi ganda:
+
+| Cakupan | Lisensi | Berkas rujukan |
+| --- | --- | --- |
+| Kode Rust di `crates/` (inti, WebAssembly, CLI), antarmuka web (`web/`), konfigurasi, dan `.github/` | Apache License 2.0 | [`LICENSE`](LICENSE), [`NOTICE`](NOTICE) |
+| `README.md`, dokumentasi dan diagram di `docs/`, serta skenario uji fiktif di `fixtures/` | CC BY 4.0 | [`LICENSE-CONTENT`](LICENSE-CONTENT) |
+| Dependensi pihak ketiga (crate Rust di `Cargo.lock`, paket npm di `web/package-lock.json`) | Lisensi asli masing-masing | Berkas lisensi tiap dependensi |
+
+Dependensi pihak ketiga tidak dilisensikan ulang di bawah CC BY 4.0 maupun Apache License 2.0. Arsip versi 1.0.0 di Zenodo dirilis seluruhnya di bawah Apache License 2.0.

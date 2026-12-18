@@ -1,6 +1,6 @@
 {
   "name": "triage-air-offline-web",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "Antarmuka peramban luring untuk triage-air-offline.",
   "license": "Apache-2.0",
